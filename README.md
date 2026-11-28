@@ -4,7 +4,7 @@
 
 ![Q1 headline numbers: promised 2.93 days, actual 3.50, average delay 0.57, late rate 57.29%](dataco_q1.png)
 
-Live dashboard: Tableau Public workbook "DataCo Project" (exact link added at posting time).
+Live dashboard: [DataCo Project on Tableau Public](https://public.tableau.com/app/profile/john.priest6272/viz/DataCoProject_17956426704390/About).
 
 ## Business problem
 
