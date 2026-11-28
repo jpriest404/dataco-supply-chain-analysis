@@ -14,6 +14,12 @@ Live dashboard: [DataCo Project on Tableau Public](https://public.tableau.com/ap
 
 Lateness tracks the promised delivery time, not the actual shipping time. Standard Class promises 4 days and delivers in 3.99 (39.77% late). First Class promises 1 day and delivers in 2.00, and is late on 100.00% of its 26,513 lines. The operation moves freight at a consistent speed; the promises are what fail.
 
+## The regional picture
+
+![Q3 late rate by region: all 23 regions between 51.60% and 60.15%](dataco_q3.png)
+
+Every region lands in the same narrow band, from Central Africa at 60.15% to Canada at 51.60%. No region is well run while others fail; the flat spectrum is the visual signature of a systemic problem, which is why the recommendations target promises and volume, not regional operations.
+
 ## Dataset
 
 DataCo Smart Supply Chain, published on Mendeley Data (DOI 10.17632/8gx2fvg2k6.5). 180,519 order lines and 53 columns, order dates January 1, 2015 to January 31, 2018. The raw file is stored unmodified (download it from Mendeley Data; it is not committed here because of its size). Analysis runs on a cleaned table of 172,765 shipped lines; 7,754 canceled lines are excluded and the exclusion is documented in every total. Clean sales $35,214,429.65 and clean profit $3,812,621.30 reconcile to the raw file to the cent.
