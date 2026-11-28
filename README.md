@@ -2,6 +2,8 @@
 
 **Tools:** SQL Server (T-SQL), Tableau, Microsoft Excel, Python (pandas, Jupyter, Dash, Plotly)
 
+![Q1 headline numbers: promised 2.93 days, actual 3.50, average delay 0.57, late rate 57.29%](dataco_q1.png)
+
 Live dashboard: Tableau Public workbook "DataCo Project" (exact link added at posting time).
 
 ## Business problem
