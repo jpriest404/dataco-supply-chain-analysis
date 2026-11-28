@@ -50,4 +50,5 @@ The same eight questions answered independently in SQL, Tableau, and Excel, with
 
 - `Project-3-Executive-Summary.md`: findings and recommendations in leadership-report form.
 - `Project-3-Queries.sql`: the eight SQL questions.
+- `DataCo-Excel-Analysis.xlsx`: the Excel phase workbook, the cleaned 172,765-line dataset plus PivotTables for Q1 to Q8 and the Q2, Q3, and Q7 charts.
 - `Project-3-Q1-Answer-Key.md` through `Project-3-Q7-Answer-Key.md`: per-question answer keys, generated independently for verification (Q8 is covered in the executive summary).
