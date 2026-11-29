@@ -142,3 +142,46 @@ ORDER BY
 -- is the share not delivered the same day, and its misses are the mildest in the
 -- company (always exactly one day). Jack's own SQL check (his query to write):
 -- Same Day only, group by the scheduled/real day pair, count lines; two rows.
+
+-- Q7 - Does lateness vary by month (seasonality)?
+-- Completed Mon 2026-11-24, graded exact against the independent check:
+-- 12 calendar months, August highest at 58.01% late, April lowest at 56.70%,
+-- a 1.31-point spread around the 57.29% average. Finding: no seasonality;
+-- the late rate barely moves month to month, and January leads only on late
+-- count because it has the most lines. Totals tie to the baseline
+-- (172,765 lines, 98,977 late). Keeper query appended 2026-11-29 from Jack's
+-- screenshot; it is the 12-calendar-month version he ran and graded. Note:
+-- Project-3-Q7-Answer-Key.md on file is a 37-row year-month version and
+-- does not match this query's output.
+--Does lateness vary by month (seasonality)?
+SELECT
+    DATEPART(Month, date) AS sales_month,
+    COUNT(*) AS total_lines,
+    ROUND(SUM(CASE WHEN Delivery_Status = 'Late delivery' THEN 1 ELSE 0 END), 2) AS late_lines,
+    ROUND(100.0 * CAST(SUM(CASE WHEN Delivery_Status = 'Late delivery' THEN 1 ELSE 0 END) AS FLOAT) / COUNT(*), 2) AS late_rate
+FROM
+    dbo.dataco_supply_chain_cleaned
+GROUP BY
+    DATEPART(Month, date)
+ORDER BY
+    late_rate DESC;
+
+-- Q8 - Sales and profit by category and region, for the business-impact picture.
+-- Completed Mon 2026-11-24, graded exact against the independent check:
+-- 690 rows (30 categories x 23 regions). Top cell: Fishing in Central America,
+-- $1,085,545.75 in sales and $129,932.53 in profit. Worst cell: Strength
+-- Training in Northern Europe, -$3,230.65 profit on $14,667.89 in sales.
+-- Control totals tie to the clean baseline ($35,214,429.65 sales,
+-- $3,812,621.30 profit). Appended 2026-11-29 from Jack's Nov 25 screenshot.
+--Sales and profit by category and region, for the business-impact picture.
+SELECT
+    Category_Name AS Category,
+    Order_Region AS Region,
+    ROUND(SUM(sales), 2) AS total_sales,
+    ROUND(SUM(line_profit), 2) AS total_profit
+FROM
+    dbo.dataco_supply_chain_cleaned
+GROUP BY
+    Category_Name, Order_Region
+ORDER BY
+    total_profit DESC;
